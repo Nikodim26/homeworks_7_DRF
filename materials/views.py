@@ -1,5 +1,7 @@
 from rest_framework import  viewsets
 from rest_framework.generics import CreateAPIView, UpdateAPIView, DestroyAPIView
+
+from users.permissions import IsModerator
 from .models import Course, Lesson
 from materials.serializers import CourseSerializer, LessonSerializer
 
@@ -7,6 +9,8 @@ from materials.serializers import CourseSerializer, LessonSerializer
 class CoursesViewSet(viewsets.ModelViewSet):
     serializer_class = CourseSerializer
     queryset = Course.objects.all()
+    permission_classes = (IsModerator,)
+
 
 class CourseCreateAPIView(CreateAPIView):
     serializer_class = CourseSerializer

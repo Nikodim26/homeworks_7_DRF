@@ -4,7 +4,7 @@
     "pk": 1,
     "fields": {
         "password": "pbkdf2_sha256$1500000$IZISOEAiTNcKJBb1ENFgs1$w6hZklr95P7TwycOkjojdbeFfl3QFICxT6Jka1Xf750=",
-        "last_login": "2026-12-02T09:16:38.566Z",
+        "last_login": "2026-12-02T16:40:36.702Z",
         "is_superuser": true,
         "first_name": "",
         "last_name": "",
