@@ -4,7 +4,7 @@
     "pk": 1,
     "fields": {
         "password": "pbkdf2_sha256$1500000$IZISOEAiTNcKJBb1ENFgs1$w6hZklr95P7TwycOkjojdbeFfl3QFICxT6Jka1Xf750=",
-        "last_login": "2026-11-22T14:32:05.792Z",
+        "last_login": "2026-12-02T16:40:36.702Z",
         "is_superuser": true,
         "first_name": "",
         "last_name": "",
@@ -64,7 +64,7 @@
     "pk": 4,
     "fields": {
         "password": "pbkdf2_sha256$1500000$BAqgPWPyGqrEVcVxEg7Nw3$WQtiQjVAvxgzYnmmLayXWvgu/xn2P+Mkba28fOgVJDE=",
-        "last_login": "2026-11-21T16:54:31.764Z",
+        "last_login": "2026-11-21T16:54:31Z",
         "is_superuser": false,
         "first_name": "",
         "last_name": "",
@@ -75,7 +75,9 @@
         "avatar": "users/image/бывалый.png",
         "phone_number": "+79118355930",
         "country": "Россия",
-        "groups": [],
+        "groups": [
+            1
+        ],
         "user_permissions": []
     }
 }

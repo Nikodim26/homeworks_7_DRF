@@ -6,7 +6,7 @@ class Command(BaseCommand):
     help = "Создаёт группу менеджеров и назначает права"
 
     def handle(self, *args, **options):
-        group, _ = Group.objects.get_or_create(name="Менеджеры")
+        group, _ = Group.objects.get_or_create(name="Модераторы")
 
         codenames = ["view_course", "view_lesson", "view_payment","view_user"]
 
@@ -22,5 +22,5 @@ class Command(BaseCommand):
 
         group.permissions.add(*permissions)
         self.stdout.write(
-            self.style.SUCCESS("Группа «Менеджеры» создана, права назначены")
+            self.style.SUCCESS("Группа «Модераторы» создана, права назначены")
         )

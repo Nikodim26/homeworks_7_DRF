@@ -1,10 +1,14 @@
 from django.db import models
 
+from config import settings
+
 
 class Course(models.Model):
     name = models.CharField(max_length=50, verbose_name='Название курса')
     image = models.ImageField(upload_to='materials/image', verbose_name='Превью', blank=True, null=True)
     description = models.TextField(verbose_name="Описание", blank=True, null=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='courses',
+                              verbose_name='Автор', )
 
     def __str__(self):
         return self.name
