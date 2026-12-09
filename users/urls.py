@@ -17,7 +17,7 @@ urlpatterns = [
         path("token/refresh/", TokenRefreshView.as_view(permission_classes=(AllowAny,)),
            name="token_refresh"),
 
-        path("register/", UserCreateAPIView.as_view(), name="register"),
+        path("users/register/", UserCreateAPIView.as_view(), name="user-register"),
         path("users/<int:pk>/update/", UserUpdateAPIView.as_view(), name="user-update"),
         path("users/<int:pk>/delete/", UserDestroyAPIView.as_view(), name="user-delete"),
 
