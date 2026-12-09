@@ -4,7 +4,7 @@ from rest_framework.viewsets import ModelViewSet
 
 from .models import Course, Lesson
 from materials.serializers import CourseSerializer, LessonSerializer
-from .permissions import IsCourseBuyerOrSuperuser
+from .permissions import IsCourseBuyerOrSuperuser, IsLessonBuyerOrSuperuser
 
 
 # CRUD_Courses
@@ -37,26 +37,32 @@ class CourseDestroyAPIView(DestroyAPIView):
     permission_classes = (IsCourseBuyerOrSuperuser,)
 
 
-
-
-
-
 # CRUD_Lessons
-class LessonViewSet(viewsets.ModelViewSet):
-    queryset = Lesson.objects.all()
+class LessonViewSet(ModelViewSet):
     serializer_class = LessonSerializer
+    permission_classes = (IsLessonBuyerOrSuperuser,)
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.is_superuser:
+            return Lesson.objects.all()
+        return Lesson.objects.filter(payments__user=user).distinct()
 
 
 class LessonCreateAPIView(CreateAPIView):
     serializer_class = LessonSerializer
     queryset = Lesson.objects.all()
+    permission_classes = (IsLessonBuyerOrSuperuser,)
 
 
 class LessonUpdateAPIView(UpdateAPIView):
     serializer_class = LessonSerializer
     queryset = Lesson.objects.all()
+    permission_classes = (IsLessonBuyerOrSuperuser,)
 
 
 class LessonDestroyAPIView(DestroyAPIView):
     serializer_class = LessonSerializer
     queryset = Lesson.objects.all()
+    permission_classes = (IsLessonBuyerOrSuperuser,)
