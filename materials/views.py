@@ -1,53 +1,41 @@
 from rest_framework import viewsets
 from rest_framework.generics import CreateAPIView, UpdateAPIView, DestroyAPIView
+from rest_framework.viewsets import ModelViewSet
 
-# from users.permissions import IsModerator, IsOwner
 from .models import Course, Lesson
 from materials.serializers import CourseSerializer, LessonSerializer
+from .permissions import IsCourseBuyerOrSuperuser
 
 
 # CRUD_Courses
-class CoursesViewSet(viewsets.ModelViewSet):
+class CoursesViewSet(ModelViewSet):
     serializer_class = CourseSerializer
-    queryset = Course.objects.all()
+    permission_classes = (IsCourseBuyerOrSuperuser,)
 
-    # def get_queryset(self):
-    #     user = self.request.user
-    #     if user.is_staff or user.groups.filter(name='Модераторы').exists():
-    #         return Course.objects.all()
-    #     return Course.objects.filter(owner=user)
-    #
-    # def get_permissions(self):
-    #     if self.action == "create":
-    #         permission_classes = [~IsModerator]
-    #     elif self.action in ("update", "partial_update", "retrieve", "list"):
-    #         permission_classes = [IsOwner | IsModerator]
-    #     elif self.action == "destroy":
-    #         permission_classes = [IsOwner]
-    #     else:
-    #         permission_classes = []
-    #
-    #     return [permission() for permission in permission_classes]
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_superuser:
+            return Course.objects.all()
+        return Course.objects.filter(payments__user=user).distinct()
 
 
 class CourseCreateAPIView(CreateAPIView):
     serializer_class = CourseSerializer
     queryset = Course.objects.all()
-
-    # def perform_create(self, serializer):
-    #     serializer.save(owner=self.request.user)
+    permission_classes = (IsCourseBuyerOrSuperuser,)
 
 
 class CourseUpdateAPIView(UpdateAPIView):
     serializer_class = CourseSerializer
     queryset = Course.objects.all()
-    # permission_classes = [IsOwner | IsModerator]
+    permission_classes = (IsCourseBuyerOrSuperuser,)
 
 
 class CourseDestroyAPIView(DestroyAPIView):
     serializer_class = CourseSerializer
     queryset = Course.objects.all()
-    # permission_classes = [IsOwner]
+    permission_classes = (IsCourseBuyerOrSuperuser,)
+
 
 
 

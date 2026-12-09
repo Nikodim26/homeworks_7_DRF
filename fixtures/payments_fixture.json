@@ -43,7 +43,7 @@
         "payment_date": "2025-11-12T11:15:00Z",
         "paid_course": 2,
         "paid_lesson": 4,
-        "amount": "1300.00",
+        "amount": "1199.99",
         "payment_method": "наличные"
     }
 },
