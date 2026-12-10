@@ -97,5 +97,38 @@
         "video_link": "https://example.com/videos/drf-lesson-3",
         "course": 3
     }
+},
+{
+    "model": "materials.lesson",
+    "pk": 10,
+    "fields": {
+        "name": "Оптимизация запросов и работа с БД",
+        "image": "",
+        "description": "select_related, prefetch_related, индексы, анализ запросов через Django Debug Toolbar, снижение N+1.",
+        "video_link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "course": 4
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 11,
+    "fields": {
+        "name": "Кэширование и фоновые задачи",
+        "image": "",
+        "description": "Django cache backend, кэширование представлений, Celery, базовые задачи и очереди.",
+        "video_link": "https://www.youtube.com/watch?v=kJyMuirJnq4",
+        "course": 4
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 12,
+    "fields": {
+        "name": "Тестирование, CI/CD и деплой",
+        "image": "",
+        "description": "pytest, тесты для API, настройка GitHub Actions, деплой на сервер, мониторинг и логирование.",
+        "video_link": "https://www.youtube.com/watch?v=abc123xyz789",
+        "course": 4
+    }
 }
 ]

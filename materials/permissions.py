@@ -8,7 +8,7 @@ class IsCourseBuyerOrSuperuser(BasePermission):
 
     def has_permission(self, request, view):
         user = request.user
-        return bool(user and user.is_authenticated)
+        return user and user.is_authenticated
 
     def has_object_permission(self, request, view, obj):
         user = request.user
@@ -24,7 +24,7 @@ class IsLessonBuyerOrSuperuser(BasePermission):
 
     def has_permission(self, request, view):
         user = request.user
-        return bool(user and user.is_authenticated)
+        return user and user.is_authenticated
 
     def has_object_permission(self, request, view, obj):
         user = request.user

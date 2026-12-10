@@ -113,8 +113,8 @@
     "fields": {
         "user": 4,
         "payment_date": "2025-11-11T09:40:00Z",
-        "paid_course": 2,
-        "paid_lesson": 5,
+        "paid_course": 4,
+        "paid_lesson": 10,
         "amount": "1500.00",
         "payment_method": "перевод на счет"
     }
@@ -125,8 +125,8 @@
     "fields": {
         "user": 4,
         "payment_date": "2025-11-17T15:25:00Z",
-        "paid_course": 3,
-        "paid_lesson": 7,
+        "paid_course": 4,
+        "paid_lesson": 11,
         "amount": "1700.00",
         "payment_method": "наличные"
     }
@@ -137,8 +137,8 @@
     "fields": {
         "user": 4,
         "payment_date": "2025-11-25T10:50:00Z",
-        "paid_course": 3,
-        "paid_lesson": 9,
+        "paid_course": 4,
+        "paid_lesson": 12,
         "amount": "1800.00",
         "payment_method": "перевод на счет"
     }
