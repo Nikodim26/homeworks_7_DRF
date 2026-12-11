@@ -1,5 +1,8 @@
 from rest_framework import viewsets
 from django.contrib.auth import get_user_model
+from rest_framework.generics import CreateAPIView
+from rest_framework.permissions import AllowAny
+
 from users.models import Payment
 from users.serializers import UserSerializer, PaymentSerializer
 from users.permissions import IsOwnerOrSuperuser, IsPaymentOwnerOrSuperuser
@@ -17,6 +20,11 @@ class UsersViewSet(viewsets.ModelViewSet):
         if user.is_superuser:
             return User.objects.all()
         return User.objects.filter(pk=user.pk)
+
+class UserCreateAPIView(CreateAPIView):
+    serializer_class = UserSerializer
+    queryset = User.objects.all()
+    permission_classes = (AllowAny,)
 
 
 class PaymentsViewSet(viewsets.ModelViewSet):
