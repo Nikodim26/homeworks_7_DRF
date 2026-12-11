@@ -1,35 +1,63 @@
-from rest_framework import  viewsets
-from rest_framework.generics import ListAPIView, CreateAPIView, RetrieveAPIView, UpdateAPIView, DestroyAPIView
+from rest_framework import viewsets
 
+from users.models import Payment
 from .models import Course, Lesson
-from users.serializers import CourseSerializer, LessonSerializer
+from .serializers import CourseSerializer, LessonSerializer
+from .permissions import IsCourseBuyerOrSuperuser, IsLessonBuyerOrSuperuser
 
 
-class CourseViewSet(viewsets.ModelViewSet):
+class CoursesViewSet(viewsets.ModelViewSet):
     serializer_class = CourseSerializer
-    queryset = Course.objects.all()
+    permission_classes = [IsCourseBuyerOrSuperuser]
+
+    def get_queryset(self):
+        qs = Course.objects.all()
+        user = self.request.user
+
+        if not user.is_authenticated:
+            return qs.none()
+
+        if user.is_superuser:
+            return qs
+
+        from .permissions import is_moderator
+        if is_moderator(user):
+            return qs
+
+        paid_course_ids = Payment.objects.filter(
+            user=user,
+            paid_course__isnull=False
+        ).values_list('paid_course_id', flat=True)
+
+        return qs.filter(id__in=paid_course_ids)
 
 
-class LessonListAPIView(ListAPIView):
+class LessonViewSet(viewsets.ModelViewSet):
     serializer_class = LessonSerializer
-    queryset = Lesson.objects.all()
+    permission_classes = [IsLessonBuyerOrSuperuser]
 
+    def get_queryset(self):
+        qs = Lesson.objects.all()
+        user = self.request.user
 
-class LessonCreateAPIView(CreateAPIView):
-    serializer_class = LessonSerializer
-    queryset = Lesson.objects.all()
+        if not user.is_authenticated:
+            return qs.none()
 
+        if user.is_superuser:
+            return qs
 
-class LessonRetrieveAPIView(RetrieveAPIView):
-    serializer_class = LessonSerializer
-    queryset = Lesson.objects.all()
+        from .permissions import is_moderator
+        if is_moderator(user):
+            return qs
 
+        course_ids = Payment.objects.filter(
+            user=user,
+            paid_course__isnull=False
+        ).values_list('paid_course_id', flat=True)
 
-class LessonUpdateAPIView(UpdateAPIView):
-    serializer_class = LessonSerializer
-    queryset = Lesson.objects.all()
+        lesson_ids = Payment.objects.filter(
+            user=user,
+            paid_lesson__isnull=False
+        ).values_list('paid_lesson_id', flat=True)
 
-
-class LessonDestroyAPIView(DestroyAPIView):
-    serializer_class = LessonSerializer
-    queryset = Lesson.objects.all()
+        return qs.filter(course_id__in=course_ids) | qs.filter(id__in=lesson_ids)

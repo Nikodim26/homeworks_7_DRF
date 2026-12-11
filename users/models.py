@@ -45,7 +45,7 @@ class Payment(models.Model):
     class Meta:
         verbose_name = 'платеж'
         verbose_name_plural = 'платежи'
-        ordering = ['payment_date']
+        ordering = ['id']
 
     def save(self, *args, **kwargs):
         if self.paid_lesson and not self.paid_course:

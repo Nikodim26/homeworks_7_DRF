@@ -1,19 +1,15 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from django.conf.urls.static import static
 
-from config import settings
-from .views import (CourseViewSet, LessonListAPIView, LessonCreateAPIView, LessonRetrieveAPIView,
-                    LessonUpdateAPIView, LessonDestroyAPIView, )
+from .apps import CoursesConfig
+from .views import CoursesViewSet, LessonViewSet
+
+app_name = CoursesConfig.name
 
 router = DefaultRouter()
-router.register('courses', CourseViewSet, basename='courses')
+router.register(r'courses', CoursesViewSet, basename='course')
+router.register(r'lessons', LessonViewSet, basename='lesson')
 
 urlpatterns = [
     path('', include(router.urls)),
-    path('lessons/', LessonListAPIView.as_view(), name='lesson-list'),
-    path('lessons/create/', LessonCreateAPIView.as_view(), name='lesson-create'),
-    path('lessons/<int:pk>/', LessonRetrieveAPIView.as_view(), name='lesson-detail'),
-    path('lessons/<int:pk>/update/', LessonUpdateAPIView.as_view(), name='lesson-update'),
-    path('lessons/<int:pk>/delete/', LessonDestroyAPIView.as_view(), name='lesson-delete'),
 ]

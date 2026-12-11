@@ -1,43 +1,24 @@
 from rest_framework import serializers
-
-from materials.models import Course, Lesson
 from users.models import Payment, User
 
 
-class LessonSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Lesson
-        fields = "__all__"
-
-
-class CourseSerializer(serializers.ModelSerializer):
-    lessons_count = serializers.SerializerMethodField()
-    lessons = LessonSerializer(many=True, read_only=True)
-
-    class Meta:
-        model = Course
-        fields = "__all__"
-
-    def get_lessons_count(self, obj):
-        return obj.lessons.count()
-
-
 class PaymentSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = Payment
         fields = "__all__"
 
 
-class UserProfileSerializer(serializers.ModelSerializer):
-    payments = PaymentSerializer(many=True, read_only=True)
-
-    class Meta:
-        model = User
-        fields = ("id", "email", "avatar", "phone_number", "country", "payments",)
-        read_only_fields = ("id", "email", "payments")
-
-
 class UserSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+
     class Meta:
         model = User
-        fields = ('email', 'avatar', 'phone_number', 'country')
+        fields = "__all__"
+
+    def create(self, validated_data):
+        password = validated_data.pop('password')
+        user = User(**validated_data)
+        user.set_password(password)
+        user.save()
+        return user
