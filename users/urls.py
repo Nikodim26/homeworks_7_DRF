@@ -9,8 +9,8 @@ from users.views import UsersViewSet, PaymentsViewSet, UserCreateAPIView
 app_name = UsersConfig.name
 
 router = DefaultRouter()
-router.register(r'users', UsersViewSet, basename='user')
-router.register(r'payments', PaymentsViewSet, basename='payment')
+router.register(r'users', UsersViewSet, basename='users')
+router.register(r'payments', PaymentsViewSet, basename='payments')
 
 urlpatterns = [
     path('', include(router.urls)),
