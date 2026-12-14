@@ -1,35 +1,29 @@
-from rest_framework import viewsets
-from django.contrib.auth import get_user_model
-from rest_framework.generics import CreateAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.viewsets import ModelViewSet
 
-from users.models import Payment
+from users.models import Payment, User
+from users.premissions import CanRegisterOrAdmin, IsAdminUserOnly
 from users.serializers import UserSerializer, PaymentSerializer
-from users.permissions import IsOwnerOrSuperuser, IsPaymentOwnerOrSuperuser
 
-User = get_user_model()
 
-class UsersViewSet(viewsets.ModelViewSet):
+class UsersViewSet(ModelViewSet):
     serializer_class = UserSerializer
-    permission_classes = [IsOwnerOrSuperuser]
 
     def get_queryset(self):
         user = self.request.user
-        if not user.is_authenticated:
-            return User.objects.none()
         if user.is_superuser:
             return User.objects.all()
+
         return User.objects.filter(pk=user.pk)
 
-class UserCreateAPIView(CreateAPIView):
-    serializer_class = UserSerializer
-    queryset = User.objects.all()
-    permission_classes = (AllowAny,)
+    def get_permissions(self):
+        if self.action == 'create':
+            return [CanRegisterOrAdmin()]
+        return [IsAuthenticated()]
 
 
-class PaymentsViewSet(viewsets.ModelViewSet):
+class PaymentsViewSet(ModelViewSet):
     serializer_class = PaymentSerializer
-    permission_classes = [IsPaymentOwnerOrSuperuser]
 
     def get_queryset(self):
         user = self.request.user
@@ -38,3 +32,11 @@ class PaymentsViewSet(viewsets.ModelViewSet):
         if user.is_superuser:
             return Payment.objects.all()
         return Payment.objects.filter(user=user)
+
+    def get_permissions(self):
+        if self.action in ('update', 'partial_update', 'destroy'):
+            return [IsAdminUserOnly()]
+        return [IsAuthenticated()]
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
