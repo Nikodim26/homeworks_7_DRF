@@ -1,56 +1,43 @@
 from rest_framework.permissions import BasePermission
+
 from users.models import Payment
 
+ACTION_PERM = {
+    'GET': 'view', 'HEAD': 'view', 'OPTIONS': 'view',
+    'POST': 'add', 'PUT': 'change', 'PATCH': 'change', 'DELETE': 'delete',
+}
 
-def is_moderator(user):
-    return user.groups.filter(name='Модераторы').exists()
 
+class CourseAccessPermission(BasePermission):
+    message = 'Доступ есть только к купленным курсам.'
 
-class IsCourseBuyerOrSuperuser(BasePermission):
     def has_permission(self, request, view):
         user = request.user
-        if not user or not user.is_authenticated:
-            return False
-
-        if user.is_superuser:
-            return True
-
-        if is_moderator(user):
-            return request.method in ('GET', 'PUT', 'PATCH')
-
-        return True
+        return bool(user and user.is_authenticated)
 
     def has_object_permission(self, request, view, obj):
         user = request.user
-        if not user or not user.is_authenticated:
-            return False
 
-        if user.is_superuser or (is_moderator(user) and request.method in ('GET', 'PUT', 'PATCH')):
+        # право из админки — у кого есть, тот и действует по нему
+        perm = f'materials.{ACTION_PERM[request.method]}_course'
+        if user.has_perm(perm):
             return True
 
         return Payment.objects.filter(user=user, paid_course=obj).exists()
 
 
-class IsLessonBuyerOrSuperuser(BasePermission):
+class LessonAccessPermission(BasePermission):
+    message = 'Доступ есть только к купленным урокам.'
+
     def has_permission(self, request, view):
         user = request.user
-        if not user or not user.is_authenticated:
-            return False
-
-        if user.is_superuser:
-            return True
-
-        if is_moderator(user):
-            return request.method in ('GET', 'PUT', 'PATCH')
-
-        return True
+        return bool(user and user.is_authenticated)
 
     def has_object_permission(self, request, view, obj):
         user = request.user
-        if not user or not user.is_authenticated:
-            return False
 
-        if user.is_superuser or (is_moderator(user) and request.method in ('GET', 'PUT', 'PATCH')):
+        perm = f'materials.{ACTION_PERM[request.method]}_lesson'
+        if user.has_perm(perm):
             return True
 
         course_paid = Payment.objects.filter(user=user, paid_course=obj.course).exists()
