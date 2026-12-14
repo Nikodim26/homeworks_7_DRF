@@ -32,7 +32,7 @@ class CoursesViewSet(viewsets.ModelViewSet):
         return qs.filter(id__in=paid_course_ids)
 
 
-class LessonViewSet(viewsets.ModelViewSet):
+class LessonsViewSet(viewsets.ModelViewSet):
     serializer_class = LessonSerializer
     permission_classes = [IsLessonBuyerOrSuperuser]
 
